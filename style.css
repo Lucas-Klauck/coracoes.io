@@ -1,0 +1,68 @@
+/* Reset e base */
+html, body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    height: 100%;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    overflow: hidden;
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #ffeaf4 0%, #f3e8ff 100%);
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+}
+
+/* Canvas principal */
+canvas {
+    width: 100vw;
+    height: 100vh;
+    display: block;
+    cursor: pointer;
+    cursor: -webkit-grab;
+}
+
+canvas:active {
+    cursor: -webkit-grabbing;
+}
+
+/* Prevenir seleção e zoom em mobile */
+body * {
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Otimizações para mobile */
+@media (max-width: 768px) {
+    body {
+        position: fixed;
+        width: 100vw;
+        height: 100vh;
+    }
+    
+    canvas {
+        image-rendering: optimizeSpeed;
+        image-rendering: -webkit-optimize-contrast;
+    }
+}
+
+/* Prevenir scroll e comportamentos indesejados */
+html, body {
+    overscroll-behavior: none;
+    -webkit-overflow-scrolling: touch;
+    overflow: hidden;
+}
